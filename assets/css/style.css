@@ -1,0 +1,429 @@
+/* Premium SaaS UI styling (no backend logic changes) */
+
+:root{
+    --primary:#4F46E5;
+    --secondary:#06B6D4;
+    --bg:#F9FAFB;
+    --sidebar:#111827;
+    --text:#1F2937;
+    --radius:12px;
+    --shadow:0 10px 30px rgba(17,24,39,0.10);
+    --shadow-sm:0 6px 18px rgba(17,24,39,0.08);
+    --ring:rgba(79,70,229,0.28);
+}
+
+:root[data-theme="dark"]{
+    --bg:#0B1220;
+    --text:#E5E7EB;
+    --sidebar:#0B1220;
+    --ring:rgba(6,182,212,0.22);
+}
+
+html, body{
+    height:100%;
+}
+
+body{
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] body{
+    background: var(--bg);
+    color: var(--text);
+}
+
+:root[data-theme="dark"] .navbar{
+    background: rgba(17,24,39,0.88) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+:root[data-theme="dark"] .card{
+    background: rgba(17,24,39,0.55) !important;
+    border: 1px solid rgba(255,255,255,0.10) !important;
+    color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .card-header{
+    background: rgba(17,24,39,0.45) !important;
+}
+
+:root[data-theme="dark"] .table thead th{
+    background: rgba(79,70,229,0.95) !important;
+}
+
+:root[data-theme="dark"] .table tbody tr:hover{
+    background: rgba(79,70,229,0.10) !important;
+}
+
+a{ text-decoration:none; }
+
+/* Shell */
+#wrapper{
+    min-height:100vh;
+    position:relative;
+}
+
+#sidebar-wrapper{
+    min-width:240px;
+    max-width:240px;
+    background: linear-gradient(180deg, #0b1220, var(--sidebar));
+    position:sticky;
+    top:0;
+    height:100vh;
+    border-right:1px solid rgba(255,255,255,0.08);
+    transition: transform .25s ease;
+}
+
+#wrapper.toggled #sidebar-wrapper{
+    transform: translateX(-240px);
+}
+
+#page-content-wrapper{
+    flex:1;
+}
+
+.sidebar-heading{
+    font-weight:700;
+    letter-spacing:.2px;
+}
+
+/* Responsive sidebar behavior */
+@media (max-width: 991.98px){
+    #sidebar-wrapper{
+        transform: translateX(-240px);
+    }
+    #wrapper.toggled #sidebar-wrapper{
+        transform: translateX(0);
+    }
+}
+
+/* Sidebar items */
+.list-group-item-dark{
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    border: none;
+    border-left: 3px solid transparent;
+    border-radius: 10px;
+    margin: 0 10px 6px 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    transition: all .25s ease;
+}
+
+.list-group-item-dark:hover{
+    background: rgba(255,255,255,0.06) !important;
+    color: #ffffff !important;
+    border-left-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.list-group-item-dark.active,
+.list-group-item-dark.active:hover{
+    background: rgba(79,70,229,0.18) !important;
+    color: #ffffff !important;
+    border-left-color: var(--primary);
+}
+
+/* Navbar */
+.navbar{
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(15,23,42,0.08) !important;
+    box-shadow: 0 10px 30px rgba(15,23,42,0.05);
+}
+
+.navbar-brand{
+    font-weight: 650;
+}
+
+.table{
+    border-radius: var(--radius);
+    overflow:hidden;
+}
+
+/* Cards */
+.card{
+    border-radius: var(--radius) !important;
+    border: 1px solid rgba(15,23,42,0.08) !important;
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.card:hover{
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.card-header{
+    background: rgba(255,255,255,0.75) !important;
+    border-bottom: 1px solid rgba(15,23,42,0.06) !important;
+}
+
+/* Dashboard stat cards */
+.card-stat{
+    border: none !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+.card-stat:hover{
+    box-shadow: var(--shadow);
+}
+
+/* Improve existing dashboard cards look */
+.card-stat.text-white{
+    position:relative;
+}
+.card-stat.text-white::after{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:6px;
+    background: rgba(255,255,255,0.75);
+    border-radius: 12px 0 0 12px;
+    opacity:.9;
+}
+
+.stat-icon{
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius: 14px;
+}
+.stat-icon i{
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.95);
+}
+
+/* Table styling */
+.table thead th{
+    background: rgba(79,70,229,0.98) !important;
+    color:#fff !important;
+    font-weight: 600;
+    border-bottom: 0 !important;
+}
+
+.table tbody tr:hover{
+    background: rgba(79,70,229,0.06) !important;
+}
+
+/* Buttons */
+.btn{
+    border-radius: 10px !important;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.btn:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 10px 25px rgba(79,70,229,0.15);
+}
+
+.btn-outline-primary:hover{
+    background: rgba(79,70,229,0.08) !important;
+    color: var(--primary) !important;
+}
+
+.btn-outline-success:hover{
+    background: rgba(16,185,129,0.10) !important;
+}
+
+.btn-outline-warning:hover{
+    background: rgba(245,158,11,0.12) !important;
+}
+
+.btn-outline-danger:hover{
+    background: rgba(239,68,68,0.10) !important;
+}
+
+/* Forms */
+.form-control, .form-select{
+    border-radius: 10px !important;
+    border: 1px solid rgba(15,23,42,0.15) !important;
+    box-shadow: none !important;
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+.form-control:focus, .form-select:focus{
+    border-color: rgba(79,70,229,0.65) !important;
+    box-shadow: 0 0 0 .25rem var(--ring) !important;
+}
+
+/* Login page auth panels */
+.auth-panel { display:none; }
+.auth-panel.active { display:block; }
+
+.auth-role-card[aria-pressed="true"]{
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 .25rem rgba(13,110,253,.15);
+}
+
+.auth-screen{
+    background: radial-gradient(1200px 500px at 10% 0%, rgba(79,70,229,0.16), transparent 55%),
+                radial-gradient(900px 500px at 90% 10%, rgba(6,182,212,0.14), transparent 50%),
+                linear-gradient(180deg, #ffffff, var(--bg));
+}
+
+.auth-screen{
+    min-height: 100vh;
+}
+
+.auth-card{
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.legacy-auth-cards{
+    display:none !important;
+}
+
+/* Keep auth-screen background styles from earlier theme */
+
+/* Step UI: choose account type, then show only that role's form */
+.auth-screen .row.g-3.justify-content-center.mb-4{
+    display:flex !important; /* show Admin/Students/Companies selector row */
+}
+.auth-card{
+    display:block !important; /* show dynamic role login/register panels */
+}
+.auth-role-card{
+    display:block !important;
+}
+
+.glass-card{
+    background: rgba(255,255,255,0.65) !important;
+    backdrop-filter: blur(14px);
+}
+
+/* Pagination */
+.pagination .page-link{
+    border-radius: 10px !important;
+    transition: all .2s ease;
+}
+.pagination .active .page-link{
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+}
+
+/* Table toolbar + client pagination */
+.table-toolbar .form-control{
+    height: 40px;
+}
+.table-meta{
+    min-height: 18px;
+}
+
+.minw-240{
+    min-width: 240px;
+}
+
+.table-page-size{
+    width:110px;
+}
+
+/* Auth UI tweaks for template-like login page */
+.auth-card{
+    position: relative;
+    overflow: hidden;
+}
+.auth-card::after{
+    content:"";
+    position:absolute;
+    left:-120px;
+    bottom:-220px;
+    width:420px;
+    height:420px;
+    background:
+        radial-gradient(circle at 30% 30%, rgba(79,70,229,0.20), transparent 58%),
+        radial-gradient(circle at 70% 60%, rgba(6,182,212,0.18), transparent 55%);
+    pointer-events:none;
+    opacity: 0.9;
+    z-index: 0;
+}
+.auth-card > *{
+    position: relative;
+    z-index: 1;
+}
+
+.auth-role-card{
+    border-radius: 14px !important;
+    border: 1px solid rgba(15,23,42,0.12) !important;
+    background: rgba(255,255,255,0.72) !important;
+    box-shadow: none !important;
+    position: relative;
+}
+.auth-role-card:hover{
+    transform: translateY(-1px);
+    border-color: rgba(79,70,229,0.35) !important;
+}
+.auth-role-avatar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:72px;
+}
+.auth-role-title{
+    font-weight: 600;
+    color: rgba(31,41,55,0.95);
+    text-align:center;
+}
+:root[data-theme="dark"] .auth-role-title{
+    color: rgba(229,231,235,0.95);
+}
+.auth-check{
+    position:absolute;
+    left:50%;
+    bottom:12px;
+    width:28px;
+    height:28px;
+    border-radius: 999px;
+    background: var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    opacity:0;
+    transform: translateX(-50%) scale(0.9);
+    transition: opacity .2s ease, transform .2s ease;
+}
+.auth-role-card[aria-pressed="true"] .auth-check{
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+.auth-pill-badge{
+    display:inline-flex;
+    width:28px;
+    height:28px;
+    border-radius: 9px;
+    align-items:center;
+    justify-content:center;
+    background: rgba(6,182,212,0.12);
+    color: #0ea5e9;
+}
+
+.auth-field-row{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+.auth-forgot{
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(79,70,229,0.9) !important;
+    text-decoration:none;
+}
+.auth-forgot:hover{
+    text-decoration: underline;
+}
+.auth-login-btn{
+    min-width: 110px;
+    border-radius: 10px !important;
+}
